@@ -1,0 +1,71 @@
+begin
+var
+    # : i, n, k
+    @ : x, y, z
+    & : flag, done
+
+(* ввод значений *)
+; enter n x y
+
+(* инициализация *)
+; i assign 1AFH
+; k assign 1
+; z assign 0
+; flag assign not false
+; done assign false
+
+(* вывод начальных значений *)
+; displ n, x, y, flag, done
+
+(* условие с отношениями, and/or и not *)
+; if ((x > y) and flag) or (not done) then
+[
+    (* используем умножение и деление *)
+    z assign x * y / 2
+    displ z
+]
+else
+[
+    (* используем + и - *)
+    z assign y + x - 1
+    displ z
+]
+end
+
+(* цикл по i, используем <= и + *)
+; while i <= n do
+[
+    i assign i + 1
+    displ i
+
+    (* проверка на равенство *)
+    if i = k then
+    [
+        flag assign flag and true
+        displ flag
+    ]
+    else
+    [
+        flag assign flag or false
+        displ flag
+    ]
+    end
+
+    (* увеличим k *)
+    k assign k + 1
+]
+next
+
+(* второй цикл: not done*)
+; while not done do
+[
+    (* используем >= *)
+    if i >= n then
+    [
+        done assign true
+        displ done
+    ]
+    end
+]
+next
+end
